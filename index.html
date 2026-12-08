@@ -183,7 +183,7 @@ function ok(c){
  return true;
 }
 function render(){
- const L=CASES.filter(ok);
+ const L=CASES.filter(ok).sort((a,b)=>CASES.indexOf(b)-CASES.indexOf(a));
  cnt.innerHTML='Showing <b>'+L.length+'</b> of '+CASES.length+' case studies';
  empty.style.display=L.length?'none':'block';
  grid.innerHTML=L.map(c=>{
