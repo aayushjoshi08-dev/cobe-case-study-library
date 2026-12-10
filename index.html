@@ -103,6 +103,8 @@ main{padding:26px 0 70px}
 .btn:hover{border-color:var(--gold);background:var(--gold-tint)}
 .btn.g{background:var(--ink);border-color:var(--ink);color:var(--gold-soft)}
 .btn.g:hover{background:var(--ink2)}
+.btn.dl{flex:0 0 auto;padding:10px 13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.btn.dl:hover{background:var(--line);border-color:var(--ink)}
 
 .modal{display:none;position:fixed;inset:0;background:rgba(19,32,31,.93);z-index:200;align-items:center;justify-content:center;padding:30px}
 .modal.on{display:flex}
@@ -222,7 +224,8 @@ function render(){
      +(c.after.length?'<div class="a"><h4>'+(pod?'Key Takeaways':'What They Achieved')+'</h4><ul>'+c.after.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')
    +'</div>'
    +'<div class="acts"><button class="btn" id="t'+i+'" data-lbl="'+(pod?'Key Takeaways':'Problem &amp; Solution')+'" onclick="tog('+i+')">'+(pod?'Key Takeaways':'Problem &amp; Solution')+'</button>'
-   +(c.src?'<button class="btn g" onclick="playLoc(\''+c.key+'\',\''+c.src+'\')">&#9654; Play Story</button>':(c.vid?'<button class="btn g" onclick="playV(\''+c.vid+'\')">&#9654; '+(pod?'Play Episode':'Play Story')+'</button>':''))+'</div>'
+   +(c.src?'<button class="btn g" onclick="playLoc(\''+c.key+'\',\''+c.src+'\')">&#9654; Play Story</button>':(c.vid?'<button class="btn g" onclick="playV(\''+c.vid+'\')">&#9654; '+(pod?'Play Episode':'Play Story')+'</button>':''))
+   +(c.src?'<a class="btn dl" href="'+c.src+'" download="COBE - '+esc(c.name)+'.mp4" title="Download video" onclick="event.stopPropagation()">&#8681; Save</a>':'')+'</div>'
   +'</div></div>';
  }).join('');
 }
