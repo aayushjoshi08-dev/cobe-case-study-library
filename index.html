@@ -114,7 +114,48 @@ main{padding:26px 0 70px}
 .empty{text-align:center;padding:80px 20px}
 .empty b{font-family:'Fraunces',serif;font-size:24px;font-weight:400;display:block;margin-bottom:6px}
 .empty span{color:var(--muted);font-size:13px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
+/* ---------- Tablet / mobile ---------- */
+@media(max-width:860px){
+  header{position:static}            /* tall sticky header must not trap the page on small screens */
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  header{padding-top:18px}
+  .htop{gap:12px;padding-bottom:14px}
+  h1{font-size:26px}
+  .sub{font-size:12px}
+  /* Stats: swipeable strip instead of an overflowing row */
+  .stats{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .stats::-webkit-scrollbar{display:none}
+  .st{flex:0 0 auto;padding:10px 16px}
+  .st b{font-size:20px}
+  /* Controls: stack full width, two-up selects */
+  .ctl{gap:8px;padding-bottom:12px}
+  .srch{flex:1 1 100%;min-width:0}
+  .ctl select{flex:1 1 calc(50% - 4px);min-width:0}
+  #vidBtn{flex:1 1 calc(50% - 4px);min-width:0;text-align:center}
+  #reset{flex:1 1 100%;text-align:center;padding:10px}
+  /* Tabs */
+  .tabbar{margin:2px 0 16px}
+  .tab{padding:11px 16px;font-size:11px;letter-spacing:.6px}
+  /* Growth area: label + swipeable chip strip (this is what was stuck before) */
+  .rail{flex-wrap:nowrap;align-items:center;gap:8px;padding-bottom:16px}
+  .rail .lbl{flex:0 0 auto;margin-right:2px}
+  #rail{flex:1 1 auto;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  #rail::-webkit-scrollbar{display:none}
+  .ar{flex:0 0 auto}
+  /* Cards */
+  main{padding:20px 0 60px}
+  .grid{grid-template-columns:1fr;gap:16px}
+  .acts{flex-wrap:wrap}
+  .acts .btn{flex:1 1 calc(50% - 4px)}
+  .acts .btn.dl{flex:1 1 100%;justify-content:center}
+}
+@media(max-width:400px){
+  .wrap{padding:0 13px}
+  h1{font-size:23px}
+  .ctl select,#vidBtn{flex:1 1 100%}
+}
 
 .thumb .frameHost{position:absolute;inset:0;background:#000;display:none}
 .thumb.playing .frameHost{display:block}
